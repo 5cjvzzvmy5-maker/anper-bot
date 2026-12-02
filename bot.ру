@@ -3,7 +3,7 @@ import telebot
 from telebot import types
 
 # Токен берется из настроек Railway (мы добавим его позже)
-TOKEN = os.getenv('TELEGRAM_TOKEN')
+TOKEN = os.getenv('BOT_TOKEN')
 bot = telebot.TeleBot(TOKEN)
 
 # Главное меню
