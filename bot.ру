@@ -1,1 +1,52 @@
+import os
+import telebot
+from telebot import types
 
+# Токен берется из настроек Railway (мы добавим его позже)
+TOKEN = os.getenv('TELEGRAM_TOKEN')
+bot = telebot.TeleBot(TOKEN)
+
+# Главное меню
+@bot.message_handler(commands=['start'])
+def start(message):
+    markup = types.ReplyKeyboardMarkup(resize_keyboard=True, row_width=2)
+    btn1 = types.KeyboardButton('🧠 Бизнес-мышление')
+    btn2 = types.KeyboardButton('🧮 Финансы и расчёты')
+    btn3 = types.KeyboardButton('🤝 Переговоры и продажи')
+    btn4 = types.KeyboardButton('📈 Анализ проектов')
+    btn5 = types.KeyboardButton('🏗 Недвижимость')
+    btn6 = types.KeyboardButton('🎓 Моё развитие')
+    btn7 = types.KeyboardButton('📂 Мои проекты')
+    btn8 = types.KeyboardButton('📝 Заметки')
+    btn9 = types.KeyboardButton('⚙️ Настройки')
+    markup.add(btn1, btn2, btn3, btn4, btn5, btn6, btn7, btn8, btn9)
+    
+    text = "Ахпер, добро пожаловать! 🦁\n\nЯ твой личный бизнес-ассистент.\nПомогаю развивать твои идеи, считать финансы, готовиться к переговорам и реализовывать проекты.\n\nВыбери, чем займёмся сегодня:"
+    bot.send_message(message.chat.id, text, reply_markup=markup)
+
+# Обработка кнопок (пока просто заглушки)
+@bot.message_handler(content_types=['text'])
+def handle_text(message):
+    text = message.text
+    if text == '🧠 Бизнес-мышление':
+        bot.send_message(message.chat.id, "Отлично! Опиши свою бизнес-идею или ситуацию, и я помогу её проанализировать. (В разработке)")
+    elif text == '🧮 Финансы и расчёты':
+        bot.send_message(message.chat.id, "Модуль финансов в разработке. Скоро я научусь считать выручку и прибыль!")
+    elif text == '🤝 Переговоры и продажи':
+        bot.send_message(message.chat.id, "Давай потренируем переговоры. Напиши ситуацию, и я подскажу, как ответить.")
+    elif text == '📈 Анализ проектов':
+        bot.send_message(message.chat.id, "Опиши свой проект, и я укажу на слабые места и риски.")
+    elif text == '🏗 Недвижимость':
+        bot.send_message(message.chat.id, "Модуль недвижимости в разработке. Скоро здесь будет анализ участков и отелей.")
+    elif text == '🎓 Моё развитие':
+        bot.send_message(message.chat.id, "Твой план развития. Что хочешь изучить сегодня?")
+    elif text == '📂 Мои проекты':
+        bot.send_message(message.chat.id, "Пока здесь пусто. Мы добавим сохранение проектов на следующем этапе.")
+    elif text == '📝 Заметки':
+        bot.send_message(message.chat.id, "Заметки в разработке. Скоро я научусь их сохранять.")
+    else:
+        bot.send_message(message.chat.id, "Я пока не знаю такой команды. Нажми /start, чтобы открыть меню.")
+
+if __name__ == '__main__':
+    print("Бот АНПЕР BUSINESS запущен...")
+    bot.infinity_polling()
